@@ -1,12 +1,7 @@
-window.LAUNCH_CONFIG = {
-  fallback: 'The donuts are on their way — check back soon.',
-  days: {
-    '2026-12-13': 'It is Dec 13 — today is about going up in the world.',
-    '2026-12-14': 'A quiet counter, a warm donut, and a fresh start.',
-    '2026-12-15': 'The map is calling — follow the crumbs.',
-    '2026-12-16': 'Pull up a chair. The table is set.',
-    '2026-12-17': 'Something sweet is on the counter today.',
-    '2026-12-18': 'Donuts, all the way down.',
-    '2026-12-19': 'Today, the whole universe fits on one plate.'
-  }
-};
+//  Shared public configuration. Publish changes through the repository, never URL parameters.
+// Owner-confirmed routes: Cash App and manual Chime only.
+(function(root) {
+  const config = Object.freeze({ donationUrl: 'https://cash.app/$wholedonuts', chimeSign: '$wholedonuts', ecosystemUrl: 'https://wenevergonnaclose.com/', repository: 'https://github.com/thewholedonuts-beep/wholedonuts-universe', stores: {tnc: '', awd: ''}, movement: { username: 'nurturermovement', displayName: 'The Nurturer Movement', bio: '10 dimensions of whole-life nourishment — freely accessible to everyone. F.O.O.D. — Freedom of Original Design. Your support keeps this alive.', goalAmount: 2500, goalCurrency: 'USD', goalLabel: 'Launch the movement before surgery' } });
+  if (typeof module === 'object') module.exports = config;
+  else root.WholeDonutsLaunchConfig = config;
+})(typeof window === 'object' ? window : globalThis);
