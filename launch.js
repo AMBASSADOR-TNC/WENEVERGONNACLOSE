@@ -1,94 +1,69 @@
 (function() {
   'use strict';
-  var core = window.LaunchCore;
-  var config = window.LAUNCH_CONFIG;
-  if (!core || !config) {
-    return;
-  }
-  function byId(id) {
-    return document.getElementById(id);
-  }
-  function status(text) {
-    var el = byId('status');
-    if (el) el.textContent = text;
+  const config = window.WholeDonutsLaunchConfig;
+  const core = window.WholeDonutsLaunch;
+  const byId = id => document.getElementById(id);
+  const status = message => { byId('status').textContent = message; };
+  const value = core.validateDonationUrl(config.donationUrl);
+  let qrSvg = '';
+  function download(name, text, type) {
+    const url = URL.createObjectURL(new Blob([text], {type}));
+    const a = document.createElement('a'); a.href = url; a.download = name;
+    document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
   async function copy(text, field) {
-    try {
-      await navigator.clipboard.writeText(text);
-      status('Copied to your clipboard.');
-      return true;
-    } catch (err) {
-      status(field ? 'Clipboard access is unavailable. Select and copy the text manually.' : 'Clipboard access is unavailable. Enter $wholedonuts manually in the official Chime app.');
-      return false;
+    try { await navigator.clipboard.writeText(text); status('Copied. Paste into your chosen app; nothing has been sent.'); return true; }
+    catch (_) {
+      if (field) { field.focus(); field.select(); }
+      status(field ? 'Clipboard access is unavailable. Select and copy the text manually.' : 'Clipboard access is unavailable. Enter $wholedonuts manually in the official Chime app.'); return false;
     }
   }
-  function download(filename, content, type) {
-    var blob = new Blob([content], {type: type});
-    var url = URL.createObjectURL(blob);
-    var link = document.createElement('a');
-    link.href = url;
-    link.download = filename;
-    document.body.appendChild(link);
-    link.click();
-    link.remove();
-    setTimeout(function() { URL.revokeObjectURL(url); }, 500);
-  }
-  function setValue(id, value) {
-    var field = byId(id);
-    if (!field) return;
-    field.value = value;
-    field.disabled = false;
-  }
-  function enable(id) {
-    var field = byId(id);
-    if (field) field.disabled = false;
-  }
-  function enableLink(id, href) {
-    var field = byId(id);
-    if (!field) return;
-    field.href = href;
-    field.setAttribute('aria-disabled', 'false');
-  }
-  var value = config.donationUrl;
-  var qrSvg = '';
-  if (value) {
-    try {
-      var qr = qrcode(0, 'M');
-      qr.addData(value);
-      qr.make();
-      qrSvg = qr.createSvgTag({cellSize:5,margin:20,scalable:true});
+  function render() {
+    const a = core.assets(config, value);
+    byId('movement-name').textContent = config.movement.displayName;
+    byId('movement-username').textContent = '@' + config.movement.username;
+    byId('movement-bio').textContent = config.movement.bio;
+    byId('movement-goal').textContent = a.goal + ' — ' + config.movement.goalLabel;
+    byId('profile-copy').value = a.profile;
+    byId('donation-url').value = value;
+    for (const [id, url] of Object.entries({'launch-x':a.x,'launch-facebook':a.facebook,'launch-linkedin':a.linkedin,'request-email':a.requestEmail,'outreach-email':a.outreachEmail})) {
+      const link = byId(id); link.setAttribute('aria-disabled', String(!value));
+      if (value) link.href = url; else link.removeAttribute('href');
+      if (id.startsWith('launch-')) { link.target = '_blank'; link.rel = 'noopener noreferrer'; }
+    }
+    byId('request-copy').value = value ? a.request : '';
+    byId('outreach-copy').value = value ? a.outreach : '';
+    byId('launch-copy').value = value ? a.launch : '';
+    byId('support-link').value = value;
+    document.querySelectorAll('[data-copy],#native-share,#download-donor').forEach(el => {el.disabled = !value;});
+    byId('support-qr').replaceChildren(); qrSvg = '';
+    if (value && typeof qrcode === 'function') {
+      const qr = qrcode(0, 'M'); qr.addData(value); qr.make(); qrSvg = qr.createSvgTag({cellSize:5,margin:20,scalable:true});
+      // SVG comes only from the bundled generator with the exact owner-confirmed Cash App URL.
       byId('support-qr').innerHTML = qrSvg;
-    } catch (err) {
-      byId('support-qr').textContent = 'QR generation is unavailable in this browser.';
     }
+    byId('download-qr').disabled = !qrSvg;
+    status('All ten launch steps are ready. Cash App and Chime only. No message has been posted or sent.');
   }
-  core.applyConfig(config);
-  core.updateShareLinks(config);
-  setValue('profile-copy', core.profileCopy(config));
-  setValue('launch-copy', core.launchCopy(config));
-  setValue('request-copy', core.requestCopy(config));
-  setValue('outreach-copy', core.outreachCopy(config));
-  setValue('donation-url', value);
-  setValue('support-link', value);
-  byId('copy-profile').addEventListener('click', () => copy(core.profileCopy(config), true));
+  byId('verify-link').addEventListener('click', () => {
+    core.validateDonationUrl(config.donationUrl);
+    status('Verified: the shared destination is https://cash.app/$wholedonuts. Chime uses $wholedonuts in the official app.');
+  });
+  byId('copy-profile').addEventListener('click', () => copy(byId('profile-copy').value, byId('profile-copy')));
   byId('copy-chime').addEventListener('click', () => copy(config.chimeSign));
 
-
-  document.querySelectorAll('[data-copy]').forEach(button => {
-    button.disabled = false;
-    button.addEventListener('click', () => copy(byId(button.getAttribute('data-copy')).value, true));
-  });
-  byId('verify-link').addEventListener('click', () => {
-    status(core.verifyLink(value) ? 'Saved support link verified: ' + value : 'Saved support link does not match the owner-confirmed link.');
-  });
+  document.querySelectorAll('[data-copy]').forEach(button => button.addEventListener('click', () => {
+    const field = byId(button.dataset.copy); copy(field.value, field);
+  }));
   byId('native-share').addEventListener('click', async () => {
-    if (!navigator.share) {
-      status('Sharing is unavailable in this browser. Copy the launch message instead.');
-      return;
+    const a = core.assets(config, value);
+    if (navigator.share) {
+      try {await navigator.share({title:'Whole Donuts LLC · +U',text:a.launch,url:a.ecosystemUrl}); status('Share sheet completed. Delivery depends on the app you selected.'); return;}
+      catch (error) {if (error.name === 'AbortError') {status('Sharing canceled. Nothing was marked as sent.'); return;}}
     }
-    try { await navigator.share({title: 'Whole Donuts — Launch Center', text: core.launchCopy(config), url: value}); status('Share sheet opened.'); } catch (err) { status('Share cancelled.'); }
+    await copy(a.launch, byId('launch-copy'));
   });
-  byId('download-donor').addEventListener('click', () => download('whole-donuts-donor.html',core.donorPage(config,value),'text/html'));
+  byId('download-donor').addEventListener('click', () => {download('whole-donuts-donor.html',core.donorPage(config,value),'text/html'); status('Donor page download requested. It contains the saved link as a snapshot.');});
   byId('download-qr').addEventListener('click', () => download('whole-donuts-support-qr.svg',qrSvg,'image/svg+xml'));
-  status('Launch assets are ready.');
+  render();
 })();
