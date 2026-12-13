@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Launch Center</title>
+<meta name="description" content="Launch Center — one place to find the whole donuts universe: the index, the counter, the table, and the map." />
+<link rel="stylesheet" href="launch.css" />
+</head>
+<body>
+<main class="launch">
+<header class="launch-head">
+<p class="kicker">Whole Donuts Universe</p>
+<h1>Launch Center</h1>
+<p class="lede">Everywhere the donuts go — one place to start.</p>
+</header>
+<section class="launch-links" aria-label="Launch links">
+<a class="launch-card" href="index.html"><span class="launch-card-title">The Index</span><span class="launch-card-sub">Start here: the whole donuts universe, in one place.</span></a>
+<a class="launch-card" href="counter.html"><span class="launch-card-title">The Counter</span><span class="launch-card-sub">What's on the counter right now.</span></a>
+<a class="launch-card" href="table.html"><span class="launch-card-title">The Table</span><span class="launch-card-sub">Pull up a chair — the table is set.</span></a>
+<a class="launch-card" href="map.html"><span class="launch-card-title">The Map</span><span class="launch-card-sub">Where the donuts are, and where they're headed.</span></a>
+</section>
+<section class="launch-panel" aria-label="Today's launch">
+<div class="launch-panel-head">
+<h2>Today's launch</h2>
+<p class="launch-panel-sub" data-launch-date>Loading today's date…</p>
+</div>
+<p class="launch-today" data-launch-today>Loading today's pick…</p>
+<p class="launch-note">One pick a day. The counter, the table, and the map are always there when you want them.</p>
+</section>
+<section class="launch-qr" aria-label="Share this launch center">
+<h2>Take this launch with you</h2>
+<p>Scan to open the Launch Center on another device.</p>
+<div class="qr" data-qr></div>
+<p class="qr-fallback" hidden>QR unavailable — copy the address from your browser instead.</p>
+</section>
+</main>
+<script src="vendor/qrcode.js"></script>
+<script src="launch-core.js"></script>
+<script src="launch-config.js"></script>
+<script src="launch.js"></script>
+</body>
+</html>
