@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>To Be Continued · Whole Donuts +U</title>
+<style>
+  /* Whole Donuts brand law: white backdrop always, electric blue
+     and silver. One screen. No blank faces — the figure below
+     carries the +U smile. */
+  body { font: 18px/1.6 system-ui, sans-serif; margin: 0; background: #ffffff; color: #14213d; }
+  main { max-width: 560px; margin: 0 auto; padding: 2rem 1.25rem 3rem; text-align: center; }
+  h1 { font-size: 28px; margin: 0.5rem 0 0.25rem; color: #0057d9; }
+  .sub { color: #5b6b82; margin: 0 0 1.5rem; }
+  .face { margin: 0.5rem auto 0; }
+  #tbc-qr { width: 220px; height: 220px; margin: 0 auto; }
+  #tbc-qr svg { width: 100%; height: 100%; }
+  .count { font-size: 15px; color: #5b6b82; }
+  .count b { color: #0057d9; font-size: 22px; }
+  textarea { width: 100%; box-sizing: border-box; font: 15px/1.5 system-ui, sans-serif; padding: 0.75rem; border: 1px solid #c0c8d4; border-radius: 10px; background: #f7f9fc; color: #14213d; }
+  button { background: #0057d9; color: #ffffff; border: 1px solid #0057d9; border-radius: 999px; padding: 10px 20px; font-size: 15px; cursor: pointer; margin: 0.5rem 0.25rem 0; }
+  button.secondary { background: #ffffff; color: #0057d9; }
+  a { color: #0057d9; word-break: break-all; }
+  #tbc-status { min-height: 1.5em; color: #5b6b82; font-size: 14px; }
+  footer { border-top: 2px solid #c0c8d4; margin-top: 2rem; padding-top: 1rem; color: #5b6b82; font-style: italic; }
+  .close { margin-top: 1.5rem; font-weight: 600; color: #0057d9; }
+</style>
+<main>
+  <svg class="face" width="72" height="72" viewBox="0 0 72 72" role="img" aria-label="A stick figure with a +U smile">
+    <circle cx="36" cy="20" r="11" fill="none" stroke="#0057d9" stroke-width="3"/>
+    <path d="M30 19 q2.5 2.5 5 0 M38 19 q2.5 2.5 5 0" fill="none" stroke="#0057d9" stroke-width="2.4" stroke-linecap="round"/>
+    <path d="M29 25 q7 6 14 0" fill="none" stroke="#0057d9" stroke-width="2.4" stroke-linecap="round"/>
+    <path d="M36 31 v16 M36 37 l-11 6 M36 37 l11 6 M36 47 l-9 13 M36 47 l9 13" fill="none" stroke="#0057d9" stroke-width="3" stroke-linecap="round"/>
+  </svg>
+  <h1>To Be Continued</h1>
+  <p class="sub">You are in. This QR is yours — it is how you pass it on.</p>
+
+  <div id="tbc-qr" aria-label="Your To Be Continued QR code"></div>
+  <p><a id="tbc-link" href="https://wenevergonnaclose.com/">wenevergonnaclose.com</a></p>
+
+  <p class="count">People who entered through your pass: <b id="tbc-my-count">0</b></p>
+
+  <textarea id="tbc-invite" rows="7" readonly></textarea>
+  <div>
+    <button id="tbc-copy" type="button">Copy my invitation</button>
+    <button id="tbc-download" class="secondary" type="button">Download my QR</button>
+  </div>
+  <p id="tbc-status" role="status"></p>
+
+  <p class="close">Your story is To Be Continued — pass it on. WHOLE +U</p>
+  <footer><span id="the-whisper"></span></footer>
+</main>
+<script src="vendor/qrcode.js"></script>
+<script src="wd-counter-config.js"></script>
+<script src="wd-counter.js"></script>
+<script src="wd-pass-core.js"></script>
+<script src="wd-whisper.js"></script>
+<script src="wd-pass.js"></script>
+</html>
