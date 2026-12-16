@@ -137,7 +137,8 @@ if (typeof document !== "undefined") {
       }
       const place = result.lane === "youth" ? "The Table" : "The Counter";
       routeMessage.textContent = "Your lane is open — taking you to " + place + ". Just try, and pass it on.";
-      window.setTimeout(() => { window.location.assign(result.destination); }, 700);
+       if (typeof window.WDEntryComplete === "function") window.WDEntryComplete();
+      window.setTimeout(() => { window.location.assign("pass.html"); }, 700);
     });
   };
 
