@@ -546,5 +546,12 @@
   <script src="app.js?v=gateway-journey-1"></script>
   <script src="js/whisper-dock.js"></script>
   <script>if(!window.__wdRouterReady){document.documentElement.classList.remove("js-router");}</script>
+<script src="vendor/qrcode.js"></script>
+<script src="wd-counter-config.js"></script>
+<script src="wd-counter.js"></script>
+<script src="wd-pass-core.js"></script>
+<script src="wd-pass.js"></script>
+<!-- Whole Donuts entry counter (deploy step 5): count the entry when the gateway journey completes, then send the person to their pass. -->
+<script>(function(){var done=false;document.addEventListener('click',function(e){var b=e.target&&e.target.closest?e.target.closest('[data-entry-destination]'):null;if(!b||done)return;done=true;if(typeof window.WDEntryComplete==='function')window.WDEntryComplete();setTimeout(function(){window.location.href='pass.html';},1200);});})();</script>
 </body>
 </html>
