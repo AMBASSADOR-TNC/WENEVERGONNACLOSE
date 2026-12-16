@@ -14,4 +14,4 @@
  * never the house tally. Aggregate display is Brian's separate call
  * (Dec 8 counter spec: counts are Brian's private tally by default).
  */
-window.WD_COUNTER_ENDPOINT = ''; // e.g. 'https://wd-counter.<account>.workers.dev/count'
+window.WD_COUNTER_ENDPOINT = 'https://wd-counter.1scarmegg.workers.dev/count'; // e.g. 'https://wd-counter.<account>.workers.dev/count'
