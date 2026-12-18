@@ -135,8 +135,8 @@ if (typeof document !== "undefined") {
         routeMessage.textContent = "One more crumb: " + result.missing[0] + ". Take your time — your lane is here when you are ready.";
         return;
       }
-      const place = result.lane === "youth" ? "The Table" : "The Counter";
-      routeMessage.textContent = "Your lane is open — taking you to " + place + ". Just try, and pass it on.";
+      
+      routeMessage.textContent = "You are in — To Be Continued";
        if (typeof window.WDEntryComplete === "function") window.WDEntryComplete();
       window.setTimeout(() => { window.location.assign("pass.html"); }, 700);
     });
