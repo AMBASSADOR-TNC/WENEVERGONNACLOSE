@@ -6,15 +6,25 @@
 <title>The Gift That Keeps On Giving — Whole Donuts</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: Georgia, 'Times New Roman', serif; background: #ffffff; color: #1a1a2e; line-height: 1.6; }
+  body { font-family: Georgia, 'Times New Roman', serif; background: #fff9f2; color: #1a1a2e; line-height: 1.6; }
   .wrap { max-width: 640px; margin: 0 auto; padding: 24px 20px 48px; text-align: center; }
   .brand { color: #0057ff; letter-spacing: 3px; font-size: 13px; text-transform: uppercase; margin-top: 24px; }
-  h1 { font-size: 36px; color: #0057ff; margin: 12px 0 8px; }
+  h1 { font-size: 34px; color: #0057ff; margin: 12px 0 8px; }
   .sub { color: #555; font-size: 17px; }
-  .bigline { font-size: 26px; font-weight: bold; color: #1a1a2e; margin: 30px 0 6px; }
+  .scene { margin: 26px auto 6px; max-width: 560px; border-radius: 18px; overflow: hidden; box-shadow: 0 6px 28px rgba(120,60,0,0.18); }
+  .listen { margin: 18px 0 4px; font-size: 15px; color: #666; }
+  audio { width: 100%; max-width: 440px; margin: 6px auto; }
+  .bigline { font-size: 25px; font-weight: bold; margin: 26px 0 6px; }
   .bigline .blue { color: #0057ff; }
-  .plain { font-size: 17px; margin: 14px 0; }
-  .nothing { display: inline-block; background: #f2f6ff; border: 1px solid #c0c0c0; border-radius: 999px; padding: 8px 22px; font-size: 16px; margin: 16px 0 6px; }
+  .plain { font-size: 17px; margin: 13px 0; }
+  .formula { font-size: 24px; font-weight: bold; color: #0057ff; margin: 20px 0 4px; }
+  .leave { font-size: 17px; margin: 10px 0; }
+  .leave strong.r { color: #b3541e; }
+  .flow { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin: 24px 0 8px; font-size: 14px; }
+  .flow span { background: #ffffff; border: 1px solid #c0c0c0; border-radius: 999px; padding: 6px 14px; }
+  .flow .arr { border: none; background: none; padding: 6px 0; color: #0057ff; font-weight: bold; }
+  .press { background: #0057ff; color: #ffffff; border: none; font-size: 22px; font-family: inherit; padding: 16px 44px; border-radius: 999px; cursor: pointer; margin: 18px 0 6px; }
+  #doors { display: none; }
   .door-btn { display: block; background: #0057ff; color: #ffffff; text-decoration: none; font-size: 18px; padding: 14px 20px; border-radius: 999px; margin: 12px auto; max-width: 440px; }
   .door-btn.light { background: #ffffff; color: #0057ff; border: 2px solid #0057ff; }
   footer { color: #0057ff; font-weight: bold; padding: 28px 0 6px; line-height: 2; }
@@ -27,28 +37,118 @@
   <h1>The Gift That Keeps On Giving</h1>
   <div class="sub">As long as +U tries, the gift keeps giving.</div>
 
+  <div class="scene">
+    <svg viewBox="0 0 560 300" width="100%" role="img" aria-label="Stick figures with bubble heads holding books by a fireplace in a winter holiday scene">
+      <defs>
+        <linearGradient id="room" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#3a2418"/>
+          <stop offset="1" stop-color="#241610"/>
+        </linearGradient>
+        <radialGradient id="glow" cx="0.5" cy="0.75" r="0.55">
+          <stop offset="0" stop-color="#ffb347" stop-opacity="0.85"/>
+          <stop offset="1" stop-color="#ffb347" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <rect width="560" height="300" fill="url(#room)"/>
+      <rect width="560" height="300" fill="url(#glow)"/>
+      <g fill="#ffffff" opacity="0.85">
+        <circle cx="40" cy="26" r="2.4"/><circle cx="110" cy="14" r="1.8"/><circle cx="200" cy="30" r="2.2"/>
+        <circle cx="300" cy="16" r="1.7"/><circle cx="390" cy="28" r="2.3"/><circle cx="470" cy="12" r="1.8"/>
+        <circle cx="525" cy="32" r="2.2"/><circle cx="70" cy="58" r="1.6"/><circle cx="500" cy="60" r="1.6"/>
+      </g>
+      <!-- fireplace -->
+      <g>
+        <rect x="228" y="168" width="104" height="96" rx="8" fill="#5a3a26"/>
+        <rect x="244" y="190" width="72" height="74" rx="30" fill="#170d08"/>
+        <path d="M280 258 C 262 232, 272 214, 280 198 C 288 214, 298 232, 280 258 Z" fill="#ff9a3c"/>
+        <path d="M280 258 C 270 240, 276 228, 280 218 C 284 228, 290 240, 280 258 Z" fill="#ffc46b"/>
+        <rect x="218" y="158" width="124" height="12" rx="5" fill="#7a4e2e"/>
+        <rect x="252" y="256" width="56" height="8" rx="4" fill="#3a2415"/>
+      </g>
+      <!-- figure left -->
+      <g stroke="#e8ecf5" stroke-width="4" stroke-linecap="round" fill="none">
+        <circle cx="120" cy="120" r="26" fill="#ffffff" fill-opacity="0.14"/>
+        <line x1="120" y1="146" x2="120" y2="200"/>
+        <line x1="120" y1="200" x2="102" y2="248"/>
+        <line x1="120" y1="200" x2="138" y2="248"/>
+        <line x1="120" y1="164" x2="146" y2="180"/>
+        <line x1="120" y1="164" x2="96" y2="178"/>
+      </g>
+      <text x="120" y="130" text-anchor="middle" font-size="30" fill="#ffffff" font-family="Georgia">?</text>
+      <g opacity="0.55">
+        <rect x="98" y="168" width="48" height="36" rx="4" fill="#0057ff"/>
+        <text x="122" y="190" text-anchor="middle" font-size="10.5" fill="#ffffff" font-family="Georgia">REGRET</text>
+      </g>
+      <!-- figure right -->
+      <g stroke="#e8ecf5" stroke-width="4" stroke-linecap="round" fill="none">
+        <circle cx="440" cy="120" r="26" fill="#ffffff" fill-opacity="0.14"/>
+        <line x1="440" y1="146" x2="440" y2="200"/>
+        <line x1="440" y1="200" x2="422" y2="248"/>
+        <line x1="440" y1="200" x2="458" y2="248"/>
+        <line x1="440" y1="164" x2="466" y2="180"/>
+        <line x1="440" y1="164" x2="416" y2="178"/>
+      </g>
+      <text x="440" y="130" text-anchor="middle" font-size="30" fill="#ffffff" font-family="Georgia">?</text>
+      <g opacity="0.55">
+        <rect x="418" y="168" width="48" height="36" rx="4" fill="#0057ff"/>
+        <text x="442" y="190" text-anchor="middle" font-size="10.5" fill="#ffffff" font-family="Georgia">EXCESS</text>
+      </g>
+      <!-- figure center back -->
+      <g stroke="#e8ecf5" stroke-width="3.4" stroke-linecap="round" fill="none" opacity="0.92">
+        <circle cx="280" cy="66" r="20" fill="#ffffff" fill-opacity="0.14"/>
+        <line x1="280" y1="86" x2="280" y2="126"/>
+        <line x1="280" y1="126" x2="266" y2="156"/>
+        <line x1="280" y1="126" x2="294" y2="156"/>
+        <line x1="280" y1="100" x2="300" y2="112"/>
+        <line x1="280" y1="100" x2="260" y2="112"/>
+      </g>
+      <text x="280" y="74" text-anchor="middle" font-size="23" fill="#ffffff" font-family="Georgia">?</text>
+      <g opacity="0.5">
+        <rect x="259" y="104" width="42" height="30" rx="4" fill="#0057ff"/>
+        <text x="280" y="122" text-anchor="middle" font-size="8.6" fill="#ffffff" font-family="Georgia">THE PAST</text>
+      </g>
+    </svg>
+  </div>
+
+  <div class="listen">Come in out of the cold — listen first, if you like:</div>
+  <audio controls preload="metadata" src="holiday-audio.mp3"></audio>
+
   <div class="bigline">A new way of looking inside —<br>to become <span class="blue">THE DIFFERENCE</span>,<br>not feel different.</div>
 
-  <p class="plain">Most gifts run out. This one doesn't. Every time you try, it gives. Every time you pass it on, it gives again — to the next person, and back to you.</p>
+  <p class="plain">Everyone in that room is holding a book they can never quite let go of. Healing needs community and support. That's the room. That's this page. You have <strong>nothing to lose</strong>.</p>
 
-  <p class="plain">It costs nothing. It asks for nothing — no name, no money, no information. And it never expires, because it lives in the trying.</p>
+  <div class="formula">THE NEW YEAR RE(+U) = 10000000% +++++++++</div>
+  <p class="leave">Leave the <strong class="r">R</strong> — <strong>regret</strong>. Leave the <strong class="r">E</strong> — <strong>excess</strong>.<br>Start living life; not just existing. That's what +U is all about.</p>
 
-  <div class="nothing">You have nothing to lose.</div>
+  <p class="plain">+U is we try, instead of cry. It's asking questions and sharing the journey — how U survived a struggle that knocked U down, and how we grow together as one. We all start now. Everything else is already done.</p>
 
-  <p class="plain" style="margin-top:22px;">Start anywhere. One question, one tap, one crumb:</p>
+  <div class="flow">
+    <span>Age check</span><span class="arr">→</span>
+    <span>Registration — your private code</span><span class="arr">→</span>
+    <span>First session or first share</span><span class="arr">→</span>
+    <span>Your custom QR code</span>
+  </div>
+  <p class="plain" style="color:#666; font-size:15px;">No identity. No name, no money, no personal information — counts only, never names.</p>
 
-  <a class="door-btn" href="https://wenevergonnaclose.com/intro.html">The Free Intro Class — the 1 question: +U?</a>
-  <a class="door-btn" href="https://wenevergonnaclose.com/starter.html">The Free Starter Course — 1 question, 5 seconds</a>
-  <a class="door-btn" href="https://wenevergonnaclose.com/gift.html">The Free Gift Course — A Gift 4 U</a>
-  <a class="door-btn light" href="https://wenevergonnaclose.com/">Enter THE COUNTER — the home of Whole Donuts</a>
+  <button class="press" onclick="if(window.wdCount)wdCount('entry'); document.getElementById('doors').style.display='block'; this.style.display='none';">+U — START NOW</button>
 
-  <p class="plain">Whole Donuts is a positivity place and a home 4 +U.<br>+U is we try, instead of cry.<br>Pass it on — send this page to one person, and the gift gives again.</p>
+  <div id="doors">
+    <p class="plain"><strong>You Are In — To Be Continued.</strong> Enjoy the journey — it's all free:</p>
+    <a class="door-btn" href="https://wenevergonnaclose.com/intro.html">The Free Intro Class — the 1 question: +U?</a>
+    <a class="door-btn" href="https://wenevergonnaclose.com/starter.html">The Free Starter Course — 1 question, 5 seconds</a>
+    <a class="door-btn" href="https://wenevergonnaclose.com/gift.html">The Free Gift Course — A Gift 4 U</a>
+    <a class="door-btn light" href="https://wenevergonnaclose.com/">Enter THE COUNTER — registration &amp; your QR live here</a>
+    <p class="plain">Pass it on — send this page to one person, and the gift gives again.</p>
+  </div>
 
   <footer>
+    MADE BY +U, 4 ALL; ALWAYS, IN ALL WAYS<br>
     WHOLE +U<br>
     DO NUT GIVE UP.
   </footer>
 
 </div>
+<script src="wd-counter-config.js"></script>
+<script src="wd-counter.js"></script>
 </body>
 </html>
